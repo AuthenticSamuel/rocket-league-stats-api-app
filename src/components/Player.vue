@@ -15,6 +15,7 @@ import { useTracker } from "@/composables/useTracker";
 
 import { getTrackerNetworkHref } from "@/lib/tracker-network";
 
+import PlayerMetBadge from "@/components/PlayerMetBadge.vue";
 import type { Player } from "@/types/types";
 
 const props = defineProps<{
@@ -73,6 +74,10 @@ const { isTracking, getIsTracking, startTracking, stopTracking } = useTracker();
     <div class="flex items-center gap-x-2">
       <div class="font-medium">{{ player.Name }}</div>
       <PlatformBadge :player />
+      <PlayerMetBadge
+        v-if="!getIsTracking(player)"
+        :player
+      />
       <Button
         v-if="getIsTracking(player)"
         variant="secondary"

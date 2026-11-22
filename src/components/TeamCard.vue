@@ -32,7 +32,7 @@ const players = computed(() => {
             {{ team.Name }}
           </div>
           <TeamIndicator :team />
-          <div class="ml-auto">{{ team.Score }}</div>
+          <div class="ml-auto">Score - {{ team.Score }}</div>
         </div>
       </CardTitle>
     </CardHeader>
